@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Integrator Workshop · University of Silicon Valley</title>
+<meta name="description" content="A free four week workshop where you become an AI Integrator: use AI knowingly, verify what it produces, analyze with it, and lead when it is time to decide.">
+<style>
+:root{
+  --navy:#0F2040; --navy2:#0B1B33; --ink:#1B2432; --muted:#5A6577;
+  --orange:#F26522; --orange2:#FF8A50; --teal:#1D9E75; --blue:#2E7CF6;
+  --bg:#F7F6F2; --card:#FFFFFF; --line:#E5E1D6; --gold:#E9A13B;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn.primary{background:var(--orange);color:#fff;box-shadow:0 8px 24px rgba(242,101,34,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(242,101,34,.45)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn.dark{background:var(--navy);color:#fff}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
+section{padding:84px 0}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.8px;line-height:1.12;color:var(--navy);margin:10px 0 14px}
+.lede{font-size:18px;color:var(--muted);max-width:720px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(15,32,64,.97);backdrop-filter:blur(8px)}
+.nav-in{display:flex;align-items:center;gap:26px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.02em}
+.brand .mark{width:34px;height:34px;flex:0 0 34px}
+.brand small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#FFB37E}
+.nav-links{margin-left:auto;display:flex;gap:22px;align-items:center}
+.nav-links a{color:#C9D4E8;text-decoration:none;font-size:14px;font-weight:600}
+.nav-links a:hover{color:#fff}
+.nav-links .btn{padding:9px 18px;font-size:14px}
+@media(max-width:820px){.nav-links a{display:none}.nav-links .btn{display:inline-block}}
+
+/* hero */
+.hero{background:radial-gradient(1100px 520px at 78% -10%,#274690 0%,transparent 60%),radial-gradient(800px 500px at 8% 110%,#7A2E0E 0%,transparent 55%),linear-gradient(160deg,#13294F,#0B1B33 70%);color:#fff;padding:96px 0 84px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(700px 420px at 50% 30%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.04;letter-spacing:-1.6px;max-width:820px;margin:16px 0 18px}
+.hero h1 .hl{color:var(--orange2)}
+.hero p{font-size:19px;color:#C9D4E8;max-width:660px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:38px}
+.fact{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:600;color:#E8EEF9}
+.fact b{color:var(--orange2)}
+
+/* cards */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 8px 26px rgba(15,32,64,.05);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,32,64,.10)}
+.card h3{color:var(--navy);font-size:19px;margin-bottom:8px;letter-spacing:-.3px}
+.card p{color:var(--muted);font-size:15px}
+.card .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.arc{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.arc span{background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px}
+.arc span i{color:var(--orange2);font-style:normal;margin-right:6px}
+
+/* stages */
+.stage-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 18px}
+.stage-tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font-weight:800;font-size:15px;cursor:pointer;color:var(--navy);transition:all .15s ease}
+.stage-tab small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.stage-tab.active{border-color:var(--orange);background:#FFF3EA;box-shadow:0 6px 18px rgba(242,101,34,.18)}
+.stage-panel{display:none}
+.stage-panel.active{display:grid}
+.stage-panel .card h3{font-size:21px}
+.ship{background:#0F2040;color:#fff;border-radius:var(--radius);padding:26px}
+.ship h3{color:#fff}.ship p{color:#C9D4E8}
+.ship .proof{margin-top:14px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px;font-size:14.5px;color:#FFD9C2}
+.ship .proof b{color:var(--orange2)}
+
+/* numbers */
+.numbers{background:var(--navy);color:#fff}
+.numbers h2{color:#fff}
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+@media(max-width:900px){.num-grid{grid-template-columns:repeat(2,1fr)}}
+.num{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:22px;background:rgba(255,255,255,.04)}
+.num .big{font-size:36px;font-weight:800;letter-spacing:-1px;color:var(--orange2)}
+.num p{color:#C9D4E8;font-size:14px;margin-top:4px}
+
+/* scholarship */
+.tier{position:relative;overflow:hidden}
+.tier .amount{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-1px}
+.tier .amount small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}
+.tier.dist{border-color:var(--gold);box-shadow:0 14px 34px rgba(233,161,59,.18)}
+.tier.dist::before{content:"TOP BAND";position:absolute;top:14px;right:-34px;transform:rotate(38deg);background:var(--gold);color:#231600;font-size:10.5px;font-weight:800;letter-spacing:.12em;padding:4px 40px}
+.note{font-size:13.5px;color:var(--muted);margin-top:16px;max-width:760px}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 22px;font-size:16px;font-weight:700;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;gap:14px}
+.faq-q span{color:var(--orange);font-weight:800}
+.faq-a{display:none;padding:0 22px 18px;color:var(--muted);font-size:15px}
+.faq-item.open .faq-a{display:block}
+
+/* apply + footer */
+.apply{background:linear-gradient(150deg,#13294F,#0B1B33);color:#fff;border-radius:26px;padding:48px 40px;text-align:center}
+.apply h2{color:#fff}
+.apply p{color:#C9D4E8;max-width:620px;margin:0 auto 26px}
+footer{padding:44px 0 54px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.alt{background:#fff}
+.check{list-style:none;margin-top:10px}
+.check li{padding:6px 0 6px 26px;position:relative;color:var(--muted);font-size:15px}
+.check li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="brand" href="#top">
+    <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3 L41 10 V24 C41 34 34 41 24 45 C14 41 7 34 7 24 V10 Z" fill="#F26522"/><path d="M24 12 C27 17 30 19 30 24 a6 6 0 1 1 -12 0 c0-5 3-7 6-12z" fill="#0F2040"/><circle cx="24" cy="25" r="2.2" fill="#FFD9C2"/></svg>
+    <span>AI Integrator Workshop<small>University of Silicon Valley</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#job">The Job</a><a href="#weeks">The Four Weeks</a><a href="#endings">The Endings</a><a href="#scholarship">Scholarship</a><a href="#faq">FAQ</a>
+    <a class="btn primary" href="https://usv-studio-world.vercel.app">Apply free</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="kicker">Free · Four weeks · Online · Monthly cohorts</div>
+  <h1>Every company is about to hire an <span class="hl">AI Integrator</span>. USV is where they come from.</h1>
+  <p>A four week workshop where you do not study AI from the sidelines. You find a real problem, build a real solution with AI tools, test it against real people, and defend your decision in front of a board. You enter as a guest. You leave an AI Integrator.</p>
+  <div class="hero-ctas">
+    <a class="btn primary" href="https://usv-studio-world.vercel.app">Enter the Studio World and apply</a>
+    <a class="btn ghost" href="#weeks">See the four weeks</a>
+  </div>
+  <div class="hero-facts">
+    <span class="fact"><b>$0</b> · no card, no deposit</span>
+    <span class="fact"><b>5 minutes</b> to apply</span>
+    <span class="fact"><b>~8 hours</b> a week</span>
+    <span class="fact"><b>Credential</b> sealed to the Proof Ledger</span>
+    <span class="fact"><b>Scholarship</b> up to $7,500 toward USV</span>
+  </div>
+</div></header>
+
+<section id="job"><div class="wrap">
+  <div class="kicker">The job</div>
+  <h2>The defining hire of the next two years</h2>
+  <p class="lede">The pilots are done. Companies do not need another AI demo; they need a person who makes the AI work inside real workflows, and answers for it. That person works in two modes, and this workshop trains both at foundations depth.</p>
+  <div class="grid g2" style="margin-top:30px">
+    <div class="card">
+      <span class="tag" style="background:#EAF1FE;color:#274690">Large companies</span>
+      <h3>Operate and scale</h3>
+      <p>The Fortune 500 already has agents live inside real workflows, under owned and under audited. The integrator walks into that environment, takes the workflows over, runs them, verifies them, and scales what survives verification.</p>
+    </div>
+    <div class="card">
+      <span class="tag" style="background:#FFF3EA;color:#B34D12">Small and mid size companies</span>
+      <h3>Identify and build</h3>
+      <p>Most smaller companies have no agents at all. The integrator walks in, identifies where agents belong, designs them into the workflow, launches them, and scales them, carrying the whole arc end to end.</p>
+    </div>
+  </div>
+  <div class="arc"><span><i>1</i>Identify</span><span><i>2</i>Design</span><span><i>3</i>Launch</span><span><i>4</i>Operate</span><span><i>5</i>Prove</span></div>
+</div></section>
+
+<section class="alt" id="weeks"><div class="wrap">
+  <div class="kicker">The curriculum</div>
+  <h2>Four weeks. Four stages. One identity.</h2>
+  <p class="lede">The framework is the curriculum: User, Auditor, Analyst, Leader. One stage a week, each ending with something shipped in public. No quizzes. No discussion boards. Crews of four to five builders, two live sessions a week, the rest building on your schedule inside the Studio World, USV's online campus.</p>
+  <div class="stage-tabs" role="tablist">
+    <button class="stage-tab active" data-stage="s1">Week 1 · User<small>Know the tool, find the problem</small></button>
+    <button class="stage-tab" data-stage="s2">Week 2 · Auditor<small>Build it, verify everything</small></button>
+    <button class="stage-tab" data-stage="s3">Week 3 · Analyst<small>Read the signal</small></button>
+    <button class="stage-tab" data-stage="s4">Week 4 · Leader<small>Answer for it</small></button>
+  </div>
+
+  <div class="stage-panel active grid g2" id="s1">
+    <div class="card"><h3>Know what AI actually is</h3>
+      <p>Models, prompts, agents, in plain English, including where each one fails. Then the problem hunt: interview 5 simulated customers with AI personas, then 5 real people, and label every claim Known, Partly supported, Untested, or Contradicted.</p>
+      <ul class="check"><li>Live: How AI actually works, in plain English</li><li>Live: The problem hunt, where real problems hide</li></ul>
+    </div>
+    <div class="ship"><h3>You ship: the Problem Brief</h3><p>One page. Who hurts, how often, what it costs them, in their own words, with the evidence so far.</p>
+      <div class="proof"><b>Integrator proof:</b> you can explain what the AI did, and what it cannot do, in your own words.</div></div>
+  </div>
+
+  <div class="stage-panel grid g2" id="s2">
+    <div class="card"><h3>Build with AI, trust nothing</h3>
+      <p>Direct AI build tools (Lovable, Replit, or Muse) to a live prototype on a public link, with a waitlist or booking page taking real signups. Every AI use disclosed, tool by tool. AI output is never evidence; only people are.</p>
+      <ul class="check"><li>Live: Build night, a landing page and prototype built in the room</li><li>Live: The auditor's habit, catching the confident error</li></ul>
+    </div>
+    <div class="ship"><h3>You ship: a live prototype + Verification Log</h3><p>The working thing, public, plus the log showing what the AI got wrong and what you changed before a customer ever saw it.</p>
+      <div class="proof"><b>Integrator proof:</b> a verification log an employer can read.</div></div>
+  </div>
+
+  <div class="stage-panel grid g2" id="s3">
+    <div class="card"><h3>AI as your analysis partner</h3>
+      <p>Put the prototype in front of at least 10 more real people. Chase one money signal: a preorder, a paid pilot, a signed letter of intent, or a documented refusal to pay, which is also a signal. Run the competitive analysis with AI, then audit it, corrections visible.</p>
+      <ul class="check"><li>Live: Reading the signal, and the silence that is also data</li><li>Live: The simple model, price, cost to serve, honest size</li></ul>
+    </div>
+    <div class="ship"><h3>You ship: Operating Report #1</h3><p>One page. What was built, what the evidence says, what it means, what happens next. With the corrected analysis attached.</p>
+      <div class="proof"><b>Integrator proof:</b> an analysis the AI drafted and you corrected, with the corrections visible.</div></div>
+  </div>
+
+  <div class="stage-panel grid g2" id="s4">
+    <div class="card"><h3>Decide, and answer for it</h3>
+      <p>Write the decision memo: launch it, narrow it, or stop it, each with its evidence standard. Assemble the portfolio. Then sit your accounting: 15 minutes, a board questions you on the evidence and the decision. No slides. The work, the record, and you.</p>
+      <ul class="check"><li>A decision to stop, on strong evidence, passes outright</li><li>The grade is decision quality, not the size of your numbers</li></ul>
+    </div>
+    <div class="ship"><h3>You ship: the Decision Memo + Portfolio</h3><p>And you defend them live, in the room your next step happens in: the Gallery, the Boardroom, or your company's Readout.</p>
+      <div class="proof"><b>Integrator proof:</b> a decision you answered for, in public or in the boardroom.</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Why people finish</div>
+  <h2>Built to be finished, not browsed</h2>
+  <p class="lede">The median online course completes about 6.5 percent of its learners. This workshop is engineered against every reason why: a fixed four week sprint, crews who expect you, a public ship every week, a win inside your first 72 hours, and a rescue ladder that treats silence as a signal, never a verdict. A human calls before anyone fades.</p>
+  <div class="numbers" style="border-radius:26px;padding:36px;margin-top:30px">
+    <div class="num-grid" style="margin-top:0">
+      <div class="num"><div class="big">40%+</div><p>Completion target per public cohort, published in the Observatory, against a 6.5% MOOC median</p></div>
+      <div class="num"><div class="big">15+</div><p>Real conversations in your evidence ledger before you can pass</p></div>
+      <div class="num"><div class="big">1</div><p>Instructor of record carries every judgment call; an agent crew carries everything else</p></div>
+      <div class="num"><div class="big">72 hrs</div><p>To your first wins: applied, walking the campus, crew assigned, first AI interview done</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="endings"><div class="wrap">
+  <div class="kicker">Week 4</div>
+  <h2>It never ends in a demo day</h2>
+  <p class="lede">Nobody performs a pitch and nobody wins a contest. It ends the way your real world ends.</p>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="card"><span class="tag" style="background:#FFF3EA;color:#B34D12">Undergraduate</span><h3>Opening Night</h3>
+      <p>Your Gallery exhibit opens to employers, alumni, families, and the public: the live prototype, the evidence, and one named real user standing behind it. Your accounting happens at your exhibit. The night closes with the Commissioning, names read, credentials sealed live. Your proof: I can start, in public.</p></div>
+    <div class="card"><span class="tag" style="background:#EAF1FE;color:#274690">Graduate</span><h3>The Boardroom</h3>
+      <p>You chair a formal board meeting. Your memo is written to an executive standard: the ask, the capital and people consequences, the risks, the kill criteria. The standard is not "did it work" but "should resources move." Your proof: I can answer for a decision with consequences.</p></div>
+    <div class="card"><span class="tag" style="background:#E7F6F0;color:#0E6B4A">Employer</span><h3>The Readout</h3>
+      <p>Your crew accounts to your own leadership in 7 minutes each: what was built, and the measured effect, hours returned, cost avoided, risk reduced. Then your company receives its Integrator Census: who can use, audit, analyze with, and lead AI, by name and by evidence. Free in open cohorts, or private and paid behind your own walls.</p></div>
+  </div>
+</div></section>
+
+<section id="scholarship"><div class="wrap">
+  <div class="kicker">Credential and scholarship</div>
+  <h2>Proof converts to tuition dollars</h2>
+  <p class="lede">Pass your accounting and you hold the AI Integrator (Foundations) credential, sealed to the Proof Ledger with your portfolio attached, yours to show any employer or any school. Enroll at USV within 12 months and it carries the Integrator Scholarship, the fourth featured scholarship, in the family of Five-Star Character and Max Achievement.</p>
+  <div class="grid g2" style="margin-top:30px">
+    <div class="card tier"><span class="tag" style="background:#EAF1FE;color:#274690">AI Integrator</span>
+      <div class="amount">$1,000<small> per term · first 3 terms · $3,000 total</small></div>
+      <p>For every builder who passes the accounting, in any USV undergraduate or graduate program. Graduate awards are 50 percent, per house rule.</p></div>
+    <div class="card tier dist"><span class="tag" style="background:#FBF0DA;color:#8A5A00">AI Integrator with Distinction</span>
+      <div class="amount">$2,500<small> per term · 3 terms · $7,500 total</small></div>
+      <p>For a top band accounting, personally reviewed by the instructor of record. Integrator means you proved you can do it. Distinction means you proved it at the level the board would hire.</p></div>
+  </div>
+  <p class="note">One featured scholarship per student: you keep whichever featured award serves you best. Awards are set once at admission and verified from the Proof Ledger, not from screenshots. The workshop awards no credit and promises none; on enrollment, your portfolio may be assessed for credit under USV's existing prior learning policy, faculty decided, never promised in marketing.</p>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+  <div class="kicker">Questions</div>
+  <h2>Straight answers</h2>
+  <div style="margin-top:26px">
+    <div class="faq-item"><button class="faq-q">What does it cost?<span>+</span></button><div class="faq-a">Nothing. No fee, no tuition, no card, no deposit, and no sales call required to finish. The five minute application is the ticket in.</div></div>
+    <div class="faq-item"><button class="faq-q">What do I actually apply with?<span>+</span></button><div class="faq-a">Who you are, how to reach you, the program you are curious about, one paragraph on the problem you want to work on, and your signature under the evidence standard: AI disclosed, nothing fabricated. It creates your USV applicant record, so if you later enroll, the application step is already done.</div></div>
+    <div class="faq-item"><button class="faq-q">I have no idea and no business background. Can I do this?<span>+</span></button><div class="faq-a">Yes. No idea is required on day one; Week 1 finds the problem. No business background is assumed. You need a computer, a browser, and about 8 hours a week.</div></div>
+    <div class="faq-item"><button class="faq-q">Is AI use allowed? Is it not cheating?<span>+</span></button><div class="faq-a">AI is authorized and expected; it is the subject of the workshop. Every use is disclosed tool by tool. The one unforgivable line is fabricated evidence: invented customers, invented numbers. AI output is never evidence. Only people are.</div></div>
+    <div class="faq-item"><button class="faq-q">What if the evidence says my idea should stop?<span>+</span></button><div class="faq-a">Then you stop it, document it, and defend the stop. A decision to stop on strong evidence passes outright. The grade is decision quality, not the size of your numbers.</div></div>
+    <div class="faq-item"><button class="faq-q">Can my company send a crew?<span>+</span></button><div class="faq-a">Yes, two ways. Free: five or more employees join a public cohort as a named company crew, and your leadership receives the Readout and the Integrator Census. Paid: a private, closed cohort on your company's calendar, building on your real workflows under your confidentiality rules. Free is the workshop; paid is the walls.</div></div>
+    <div class="faq-item"><button class="faq-q">Does the workshop give college credit?<span>+</span></button><div class="faq-a">No, and it does not pretend to. It gives a credential and a scholarship. On enrollment, your portfolio can be submitted for prior learning assessment toward program credit under USV's existing policy, evaluated by qualified faculty.</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="apply">
+    <div class="kicker" style="color:#FFB37E">Your move</div>
+    <h2>Come in and build</h2>
+    <p>The application takes five minutes at the front door of the Studio World, USV's online campus. Walk in as a guest, sign the evidence standard, meet your crew, and ship your first win inside 72 hours.</p>
+    <a class="btn primary" href="https://usv-studio-world.vercel.app">Apply at the front door</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>The AI Integrator Workshop · A front door of the University of Silicon Valley's Agentic University initiative.</div>
+  <div>User · Auditor · Analyst · Leader</div>
+</div></footer>
+
+<script>
+document.querySelectorAll(".stage-tab").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".stage-tab").forEach(function(x){ x.classList.remove("active"); });
+    document.querySelectorAll(".stage-panel").forEach(function(x){ x.classList.remove("active"); });
+    b.classList.add("active");
+    document.getElementById(b.dataset.stage).classList.add("active");
+  });
+});
+document.querySelectorAll(".faq-item").forEach(function(item){
+  item.querySelector(".faq-q").addEventListener("click", function(){
+    var open = item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(function(x){ x.classList.remove("open"); x.querySelector(".faq-q span").textContent = "+"; });
+    if (!open) { item.classList.add("open"); item.querySelector(".faq-q span").textContent = "–"; }
+  });
+});
+</script>
+</body>
+</html>
